@@ -8,8 +8,8 @@
     "matriculas": 1626,
     "ingressos": 594,
     "concluintes": 101,
-    "n_cursos": 21,
-    "n_ies": 15,
+    "n_cursos": 6,
+    "n_ies": 5,
     "cursos": [
       {
         "cod_ies": "18648",
@@ -36,7 +36,8 @@
         "matriculas": 13,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "163",
@@ -54,7 +55,8 @@
         "matriculas": 16,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "298",
@@ -63,7 +65,8 @@
         "matriculas": 565,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "298",
@@ -72,7 +75,8 @@
         "matriculas": 44,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "298",
@@ -99,7 +103,8 @@
         "matriculas": 46,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "481",
@@ -108,7 +113,8 @@
         "matriculas": 0,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1270",
@@ -117,7 +123,8 @@
         "matriculas": 34,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1270",
@@ -135,7 +142,8 @@
         "matriculas": 16,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1658",
@@ -144,7 +152,8 @@
         "matriculas": 91,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1853",
@@ -153,7 +162,8 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2076",
@@ -162,7 +172,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2835",
@@ -171,7 +182,8 @@
         "matriculas": 192,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4153",
@@ -180,7 +192,8 @@
         "matriculas": 29,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4751",
@@ -189,7 +202,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4751",
@@ -198,7 +212,8 @@
         "matriculas": 13,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 64.1,
@@ -211,7 +226,8 @@
     "pct_doc_regime": 76.2,
     "cpc_org_didatico": 5.27,
     "cpc_infraestrutura": 4.65,
-    "cpc_oportunidade": 4.14
+    "cpc_oportunidade": 4.14,
+    "n_cursos_em_extincao": 15
   },
   "CACIMBINHAS": {
     "nome_original": "Cacimbinhas",
@@ -222,8 +238,8 @@
     "matriculas": 42,
     "ingressos": 1,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "298",
@@ -232,14 +248,16 @@
         "matriculas": 42,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "CORURIPE": {
     "nome_original": "Coruripe",
@@ -250,8 +268,8 @@
     "matriculas": 6,
     "ingressos": 5,
     "concluintes": 0,
-    "n_cursos": 3,
-    "n_ies": 2,
+    "n_cursos": 1,
+    "n_ies": 1,
     "cursos": [
       {
         "cod_ies": "1270",
@@ -260,7 +278,8 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1270",
@@ -278,14 +297,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 2
   },
   "DELMIRO GOUVEIA": {
     "nome_original": "Delmiro Gouveia",
@@ -296,8 +317,8 @@
     "matriculas": 51,
     "ingressos": 25,
     "concluintes": 1,
-    "n_cursos": 5,
-    "n_ies": 5,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "298",
@@ -306,7 +327,8 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1472",
@@ -315,7 +337,8 @@
         "matriculas": 35,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -324,7 +347,8 @@
         "matriculas": 6,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2222",
@@ -333,7 +357,8 @@
         "matriculas": 8,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "3294",
@@ -342,14 +367,16 @@
         "matriculas": 0,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 80.0,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 5
   },
   "IGREJA NOVA": {
     "nome_original": "Igreja Nova",
@@ -360,8 +387,8 @@
     "matriculas": 2,
     "ingressos": 0,
     "concluintes": 0,
-    "n_cursos": 2,
-    "n_ies": 2,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1660",
@@ -370,7 +397,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "3294",
@@ -379,14 +407,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 2
   },
   "LIMOEIRO DE ANADIA": {
     "nome_original": "Limoeiro de Anadia",
@@ -397,8 +427,8 @@
     "matriculas": 0,
     "ingressos": 0,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "298",
@@ -407,14 +437,16 @@
         "matriculas": 0,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "MACEIO": {
     "nome_original": "Maceió",
@@ -425,8 +457,8 @@
     "matriculas": 2214,
     "ingressos": 951,
     "concluintes": 190,
-    "n_cursos": 45,
-    "n_ies": 22,
+    "n_cursos": 13,
+    "n_ies": 10,
     "cursos": [
       {
         "cod_ies": "1298",
@@ -480,7 +512,8 @@
         "matriculas": 218,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "163",
@@ -489,7 +522,8 @@
         "matriculas": 13,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "163",
@@ -498,7 +532,8 @@
         "matriculas": 28,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "163",
@@ -507,7 +542,8 @@
         "matriculas": 7,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "163",
@@ -543,7 +579,8 @@
         "matriculas": 4,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "221",
@@ -552,7 +589,8 @@
         "matriculas": 0,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "221",
@@ -561,7 +599,8 @@
         "matriculas": 4,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "221",
@@ -570,7 +609,8 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "298",
@@ -579,7 +619,8 @@
         "matriculas": 6,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "298",
@@ -588,7 +629,8 @@
         "matriculas": 22,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "298",
@@ -615,7 +657,8 @@
         "matriculas": 60,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "383",
@@ -624,7 +667,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1270",
@@ -633,7 +677,8 @@
         "matriculas": 16,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1472",
@@ -642,7 +687,8 @@
         "matriculas": 11,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1472",
@@ -651,7 +697,8 @@
         "matriculas": 8,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1472",
@@ -660,7 +707,8 @@
         "matriculas": 5,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1487",
@@ -669,7 +717,8 @@
         "matriculas": 4,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1487",
@@ -678,7 +727,8 @@
         "matriculas": 8,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1487",
@@ -687,7 +737,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1491",
@@ -696,7 +747,8 @@
         "matriculas": 12,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1491",
@@ -714,7 +766,8 @@
         "matriculas": 3,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -723,7 +776,8 @@
         "matriculas": 22,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -741,7 +795,8 @@
         "matriculas": 86,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2625",
@@ -750,7 +805,8 @@
         "matriculas": 5,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2835",
@@ -759,7 +815,8 @@
         "matriculas": 227,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2835",
@@ -768,7 +825,8 @@
         "matriculas": 47,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2835",
@@ -777,7 +835,8 @@
         "matriculas": 0,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "3294",
@@ -786,7 +845,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4153",
@@ -795,7 +855,8 @@
         "matriculas": 73,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4153",
@@ -804,7 +865,8 @@
         "matriculas": 6,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4661",
@@ -822,7 +884,8 @@
         "matriculas": 7,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4751",
@@ -831,7 +894,8 @@
         "matriculas": 10,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 72.9,
@@ -844,7 +908,8 @@
     "pct_doc_regime": 78.8,
     "cpc_org_didatico": 5.6,
     "cpc_infraestrutura": 5.47,
-    "cpc_oportunidade": 4.95
+    "cpc_oportunidade": 4.95,
+    "n_cursos_em_extincao": 32
   },
   "MARAGOGI": {
     "nome_original": "Maragogi",
@@ -855,8 +920,8 @@
     "matriculas": 35,
     "ingressos": 10,
     "concluintes": 0,
-    "n_cursos": 2,
-    "n_ies": 2,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "298",
@@ -865,7 +930,8 @@
         "matriculas": 30,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -874,14 +940,16 @@
         "matriculas": 5,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 66.7,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 2
   },
   "MARECHAL DEODORO": {
     "nome_original": "Marechal Deodoro",
@@ -892,8 +960,8 @@
     "matriculas": 1,
     "ingressos": 1,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1660",
@@ -902,14 +970,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "MATA GRANDE": {
     "nome_original": "Mata Grande",
@@ -920,8 +990,8 @@
     "matriculas": 24,
     "ingressos": 2,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "2222",
@@ -930,14 +1000,16 @@
         "matriculas": 24,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "MURICI": {
     "nome_original": "Murici",
@@ -948,8 +1020,8 @@
     "matriculas": 0,
     "ingressos": 0,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "221",
@@ -958,14 +1030,16 @@
         "matriculas": 0,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "OLHO D'AGUA DAS FLORES": {
     "nome_original": "Olho d'Água das Flores",
@@ -976,8 +1050,8 @@
     "matriculas": 4,
     "ingressos": 4,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1196",
@@ -986,14 +1060,16 @@
         "matriculas": 4,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "PALMEIRA DOS INDIOS": {
     "nome_original": "Palmeira dos Índios",
@@ -1004,8 +1080,8 @@
     "matriculas": 54,
     "ingressos": 28,
     "concluintes": 0,
-    "n_cursos": 6,
-    "n_ies": 6,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "221",
@@ -1014,7 +1090,8 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1196",
@@ -1023,7 +1100,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1472",
@@ -1032,7 +1110,8 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -1041,7 +1120,8 @@
         "matriculas": 3,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2835",
@@ -1050,7 +1130,8 @@
         "matriculas": 31,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4751",
@@ -1059,14 +1140,16 @@
         "matriculas": 15,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 90.0,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 6
   },
   "PARIPUEIRA": {
     "nome_original": "Paripueira",
@@ -1077,8 +1160,8 @@
     "matriculas": 1,
     "ingressos": 0,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1510",
@@ -1087,14 +1170,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "PENEDO": {
     "nome_original": "Penedo",
@@ -1105,8 +1190,8 @@
     "matriculas": 27,
     "ingressos": 15,
     "concluintes": 2,
-    "n_cursos": 4,
-    "n_ies": 3,
+    "n_cursos": 1,
+    "n_ies": 1,
     "cursos": [
       {
         "cod_ies": "221",
@@ -1115,7 +1200,8 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1270",
@@ -1124,7 +1210,8 @@
         "matriculas": 23,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1270",
@@ -1142,14 +1229,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 66.7,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 3
   },
   "PILAR": {
     "nome_original": "Pilar",
@@ -1160,8 +1249,8 @@
     "matriculas": 1,
     "ingressos": 0,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1660",
@@ -1170,14 +1259,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "PORTO CALVO": {
     "nome_original": "Porto Calvo",
@@ -1188,8 +1279,8 @@
     "matriculas": 1,
     "ingressos": 2,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "298",
@@ -1198,14 +1289,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "PAO DE ACUCAR": {
     "nome_original": "Pão de Açúcar",
@@ -1216,8 +1309,8 @@
     "matriculas": 5,
     "ingressos": 2,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1196",
@@ -1226,14 +1319,16 @@
         "matriculas": 5,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "RIO LARGO": {
     "nome_original": "Rio Largo",
@@ -1244,8 +1339,8 @@
     "matriculas": 5,
     "ingressos": 4,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1510",
@@ -1254,14 +1349,16 @@
         "matriculas": 5,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 100.0,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "SANTANA DO IPANEMA": {
     "nome_original": "Santana do Ipanema",
@@ -1272,8 +1369,8 @@
     "matriculas": 110,
     "ingressos": 48,
     "concluintes": 5,
-    "n_cursos": 5,
-    "n_ies": 5,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "163",
@@ -1282,7 +1379,8 @@
         "matriculas": 9,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1196",
@@ -1291,7 +1389,8 @@
         "matriculas": 66,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "2111",
@@ -1300,7 +1399,8 @@
         "matriculas": 23,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "2835",
@@ -1309,7 +1409,8 @@
         "matriculas": 11,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "4751",
@@ -1318,14 +1419,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": 65.9,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 5
   },
   "SAO JOSE DA TAPERA": {
     "nome_original": "São José da Tapera",
@@ -1336,8 +1439,8 @@
     "matriculas": 3,
     "ingressos": 2,
     "concluintes": 1,
-    "n_cursos": 2,
-    "n_ies": 2,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1196",
@@ -1346,7 +1449,8 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Universidade"
+        "organizacao": "Universidade",
+        "em_extincao": true
       },
       {
         "cod_ies": "1270",
@@ -1355,14 +1459,16 @@
         "matriculas": 1,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 2
   },
   "SAO MIGUEL DOS CAMPOS": {
     "nome_original": "São Miguel dos Campos",
@@ -1373,7 +1479,7 @@
     "matriculas": 7,
     "ingressos": 3,
     "concluintes": 0,
-    "n_cursos": 2,
+    "n_cursos": 1,
     "n_ies": 1,
     "cursos": [
       {
@@ -1383,7 +1489,8 @@
         "matriculas": 6,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -1399,7 +1506,8 @@
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "TEOTONIO VILELA": {
     "nome_original": "Teotônio Vilela",
@@ -1410,8 +1518,8 @@
     "matriculas": 2,
     "ingressos": 1,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1660",
@@ -1420,14 +1528,16 @@
         "matriculas": 2,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "UNIAO DOS PALMARES": {
     "nome_original": "União dos Palmares",
@@ -1438,8 +1548,8 @@
     "matriculas": 11,
     "ingressos": 10,
     "concluintes": 0,
-    "n_cursos": 3,
-    "n_ies": 2,
+    "n_cursos": 1,
+    "n_ies": 1,
     "cursos": [
       {
         "cod_ies": "1472",
@@ -1448,7 +1558,8 @@
         "matriculas": 4,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -1457,7 +1568,8 @@
         "matriculas": 6,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       },
       {
         "cod_ies": "1510",
@@ -1473,7 +1585,8 @@
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 2
   },
   "VICOSA": {
     "nome_original": "Viçosa",
@@ -1484,8 +1597,8 @@
     "matriculas": 0,
     "ingressos": 0,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1660",
@@ -1494,14 +1607,16 @@
         "matriculas": 0,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   },
   "AGUA BRANCA": {
     "nome_original": "Água Branca",
@@ -1512,8 +1627,8 @@
     "matriculas": 3,
     "ingressos": 2,
     "concluintes": 0,
-    "n_cursos": 1,
-    "n_ies": 1,
+    "n_cursos": 0,
+    "n_ies": 0,
     "cursos": [
       {
         "cod_ies": "1472",
@@ -1522,13 +1637,15 @@
         "matriculas": 3,
         "modalidade": "EaD",
         "categoria": "Privada",
-        "organizacao": "Centro Universitário"
+        "organizacao": "Centro Universitário",
+        "em_extincao": true
       }
     ],
     "pct_mulheres": null,
     "pct_ppi": null,
     "pct_financiamento": null,
     "pct_noturno": null,
-    "pct_rede_publica": null
+    "pct_rede_publica": null,
+    "n_cursos_em_extincao": 1
   }
 }

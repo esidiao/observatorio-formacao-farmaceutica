@@ -172,9 +172,11 @@ def main():
     # UF passou a discordar do publicado (SP: 26.515 contra 26.745) — foi assim
     # que a divergencia apareceu.
     #
-    # O que NAO se filtra aqui: municipio com oferta e IES distintas, que
-    # respondem "onde existe curso" e nao "quanta capacidade ha". Um curso em
-    # extincao continua existindo naquele municipio, com estudante dentro.
+    # Municipio com oferta, deserto e IES tambem sao capacidade (decisao do
+    # mantenedor em 2026-12-07): contam so curso EM ATIVIDADE, porque dizem onde
+    # se pode ingressar. Com os polos de EaD em extincao dentro, o site afirmava
+    # 2.008 municipios com oferta quando eram 610. Quem so tem curso em extincao
+    # sai em `municipios_so_extincao`; os estudantes continuam nas matriculas.
     #
     # A ausencia da coluna vira "tudo em atividade", que e o que as edicoes
     # anteriores a 2025 significavam: elas nao distinguiam situacao.
@@ -201,7 +203,8 @@ def main():
         ativos = grp[grp["_ATIVO"]]
         vagas_total = int(ativos[col_vagas].sum())
         vagas_em_extincao = int(grp[~grp["_ATIVO"]][col_vagas].sum())
-        muns = grp[col_mun].apply(normalizar_nome).unique().tolist()
+        muns = ativos[col_mun].apply(normalizar_nome).unique().tolist()
+        so_extincao = set(grp[col_mun].apply(normalizar_nome)) - set(muns)
 
         # usa flag IN_CAPITAL se disponível, senão match por nome
         if col_capital:
@@ -211,24 +214,21 @@ def main():
             vagas_capital = int(
                 ativos[ativos[col_mun].apply(normalizar_nome) == capital_norm][col_vagas].sum()
             )
-        mun_com_oferta = grp[col_mun].apply(normalizar_nome).nunique()
+        mun_com_oferta = len(muns)
         mun_total = MUN_TOTAL_UF[uf]
         mun_deserto = mun_total - mun_com_oferta
 
         # concentração por IES
-        # Duas contagens, de propósito. `n_ies` responde "quantas instituicoes
-        # tem curso nesta UF" e nao se filtra por situacao — instituicao com
-        # curso em extincao continua presente, com estudante dentro.
-        # Concentracao, ao contrario, e sobre CAPACIDADE: medir o mercado
-        # incluindo oferta que a regulacao encerrou descreve um mercado que
-        # nao existe mais.
-        vagas_por_ies = {}
+        # `n_ies` e concentracao sao sobre CAPACIDADE: medir o mercado incluindo
+        # oferta que a regulacao encerrou descreve um mercado que nao existe mais.
+        # `ies_codigos` permite contar instituicoes distintas no pais: somar o
+        # `n_ies` das UFs conta a mesma instituicao uma vez por estado.
         vagas_ativas_por_ies = {}
         if col_ies:
             for ies, sub in grp.groupby(col_ies):
-                vagas_por_ies[str(ies)] = int(sub[col_vagas].sum())
                 vagas_ativas_por_ies[str(ies)] = int(sub[sub["_ATIVO"]][col_vagas].sum())
-        n_ies = len(vagas_por_ies)
+        ies_codigos = sorted(ativos[col_ies].dropna().astype(str).unique()) if col_ies else []
+        n_ies = len(ies_codigos)
         hhi = calcular_hhi(vagas_ativas_por_ies) if vagas_ativas_por_ies else None
         cr2 = calcular_cr(vagas_ativas_por_ies, 2) if vagas_ativas_por_ies else None
         cr10 = calcular_cr(vagas_ativas_por_ies, 10) if vagas_ativas_por_ies else None
@@ -243,6 +243,8 @@ def main():
             "municipios_deserto": mun_deserto,
             "municipios_com_oferta_lista": sorted(muns),
             "n_ies": n_ies,
+            "ies_codigos": ies_codigos,
+            "municipios_so_extincao": len(so_extincao),
             "HHI": hhi,
             "CR2": cr2,
             "CR10": cr10,

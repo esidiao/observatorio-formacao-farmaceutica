@@ -100,17 +100,17 @@
   <div class="kpi-card">
     <div class="kpi-valor">{{ n_ies }}</div>
     <div class="kpi-label">IES com Farmácia</div>
-    <div class="kpi-fonte" title="Fonte: INEP/Censo {{ meta.versao_censo }}">INEP Censo {{ meta.versao_censo }}</div>
+    <div class="kpi-fonte" title="Instituições distintas com curso em atividade. Fonte: INEP/Censo {{ meta.versao_censo }}">INEP Censo {{ meta.versao_censo }}</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-valor">{{ mun_com_oferta }}</div>
     <div class="kpi-label">Municípios com oferta</div>
-    <div class="kpi-fonte" title="Fonte: INEP/Censo {{ meta.versao_censo }}">INEP Censo {{ meta.versao_censo }}</div>
+    <div class="kpi-fonte" title="Municípios com curso presencial em atividade ou polo semipresencial com aluno. Cursos em extinção não contam. Fonte: INEP/Censo {{ meta.versao_censo }}">{% if mun_so_extincao %}outros {{ "{:,}".format(mun_so_extincao).replace(',','.') }} só têm curso em extinção · {% endif %}Censo {{ meta.versao_censo }}</div>
   </div>
   <div class="kpi-card critico">
     <div class="kpi-valor">{{ mun_deserto }}</div>
     <div class="kpi-label">Desertos farmacêuticos</div>
-    <div class="kpi-fonte" title="Municípios sem nenhuma IES com curso de Farmácia em operação">INEP Censo {{ meta.versao_censo }}</div>
+    <div class="kpi-fonte" title="Municípios sem curso de Farmácia em atividade (presencial ou polo semipresencial com aluno)">INEP Censo {{ meta.versao_censo }}</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-valor">{{ "%.3f"|format(ict_mediana) }}</div>
@@ -202,8 +202,8 @@
         <th title="Índice de Concentração Territorial (↓ melhor)">ICT ↓</th>
         <th title="Índice de Adequação Formativa (↑ melhor, 0–100)">IAF ↑</th>
         <th title="Índice de Cobertura Assistencial (Farmácia Popular / municípios com oferta)">ICON</th>
-        <th title="Municípios com pelo menos uma IES com Farmácia">Mun. c/ oferta</th>
-        <th title="Municípios sem nenhuma IES com Farmácia">Desertos</th>
+        <th title="Municípios com curso de Farmácia em atividade (polos contam quando têm aluno)">Mun. c/ oferta</th>
+        <th title="Municípios sem curso de Farmácia em atividade">Desertos</th>
         <th title="Índice Herfindahl-Hirschman de concentração por IES">HHI</th>
       </tr>
     </thead>

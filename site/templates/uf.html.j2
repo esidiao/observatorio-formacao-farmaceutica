@@ -116,13 +116,13 @@
   <div class="kpi-card">
     <div class="kpi-valor">{{ d.municipios_oferta or '—' }}</div>
     <div class="kpi-label">Municípios c/ oferta</div>
-    <div class="kpi-fonte" title="Municípios com ao menos 1 IES operante.">Censo {{ meta.versao_censo }}</div>
+    <div class="kpi-fonte" title="Municípios com curso em atividade: presencial ou polo semipresencial com aluno.">Censo {{ meta.versao_censo }}</div>
   </div>
 
   <div class="kpi-card critico">
     <div class="kpi-valor">{{ d.municipios_deserto or '—' }}</div>
     <div class="kpi-label">Desertos (de {{ d.municipios_total }})</div>
-    <div class="kpi-fonte" title="Municípios sem nenhuma IES com Farmácia.">Censo {{ meta.versao_censo }}</div>
+    <div class="kpi-fonte" title="Municípios sem curso de Farmácia em atividade.">Censo {{ meta.versao_censo }}</div>
   </div>
 
 </div>

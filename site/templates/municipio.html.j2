@@ -23,6 +23,17 @@
 
 <!-- KPIs do município -->
 <h2 class="section-title">Formação farmacêutica — {{ nome_municipio | title }}</h2>
+{% if d.n_cursos_em_extincao and not d.n_cursos %}
+<p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px">
+  <strong>Não há curso de Farmácia em atividade neste município.</strong>
+  O que o Censo registra aqui é de curso em extinção, que não recebe novos alunos;
+  os estudantes já matriculados continuam contados.
+</p>
+{% elif d.n_cursos_em_extincao %}
+<p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px">
+  Vagas, cursos e IES abaixo contam só o que está em atividade; matrículas incluem os cursos em extinção.
+</p>
+{% endif %}
 <div class="kpi-grid">
   <div class="kpi-card">
     <div class="kpi-valor">{{ "{:,}".format(d.vagas_total or 0).replace(',','.') }}</div>

@@ -187,7 +187,10 @@ def construir_site(path_dados: Path, path_out: Path, templates_dir: Path):
     # Capacidade que a regulação encerrou: fora do total ativo, publicada ao
     # lado dele. Zero nas edições que não distinguiam situação de curso.
     total_vagas_extincao = sum(d.get("vagas_em_extincao") or 0 for d in ufs.values())
-    total_ies   = sum(d.get("n_ies") or 0 for d in ufs.values())
+    # Instituições DISTINTAS no país: somar as UFs contaria a mesma uma vez por estado.
+    codigos_ies = {c for d in ufs.values() for c in d.get("ies_codigos", [])}
+    total_ies   = len(codigos_ies) or sum(d.get("n_ies") or 0 for d in ufs.values())
+    mun_so_extincao = sum(d.get("municipios_so_extincao") or 0 for d in ufs.values())
     total_pop   = sum(d.get("populacao") or 0 for d in ufs.values())
     vagas_100k_nac = round(total_vagas_real / total_pop * 100000, 1) if total_pop else None
     mun_oferta  = sum(d.get("municipios_oferta") or 0 for d in ufs.values())
@@ -264,6 +267,7 @@ def construir_site(path_dados: Path, path_out: Path, templates_dir: Path):
         n_ies=total_ies,
         mun_com_oferta=mun_oferta,
         mun_deserto=mun_deserto,
+        mun_so_extincao=mun_so_extincao,
         ict_mediana=_mediana(ict_values) or 0,
         iaf_mediana=_mediana(iaf_values) or 0,
         contexto_regioes=contexto_regioes,

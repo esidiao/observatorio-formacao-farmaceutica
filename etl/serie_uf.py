@@ -25,7 +25,7 @@ tests/test_validacao.py):
     matriculas_total / ingressantes_total / concluintes_total
                         soma de todas as linhas com UF (polos EaD contam na UF do polo)
     n_ies               IES distintas entre as linhas com UF
-    municipios_oferta   municipios distintos entre as linhas com UF (inclui polos EaD,
+    municipios_oferta   municipios distintos entre as linhas com UF (so curso em atividade; inclui polos com aluno,
                         como no indicador publicado)
     pct_ead             vagas_ead / vagas_total_real
 
@@ -142,6 +142,9 @@ def apurar_ano(diretorio, ano):
     saida = {}
     for uf in sorted(set(com_uf["SG_UF"])):
         g = com_uf[com_uf["SG_UF"] == uf]
+        # Onde ha oferta e quem oferta: so curso em atividade. Matriculas e
+        # concluintes (abaixo) sao pessoas e nao se filtram.
+        ga = g[g["TP_SITUACAO"] == SITUACAO_ATIVIDADE]
         vp = int(pres[pres["SG_UF"] == uf]["QT_VG_TOTAL"].sum())
         ve = int(sede_ead[sede_ead["UF_ATRIB"] == uf]["QT_VG_TOTAL"].sum())
         vs = int(sede_semi[sede_semi["UF_ATRIB"] == uf]["QT_VG_TOTAL"].sum())
@@ -161,8 +164,8 @@ def apurar_ano(diretorio, ano):
             "matriculas_total": int(g["QT_MAT"].sum()),
             "ingressantes_total": int(g["QT_ING"].sum()),
             "concluintes_total": int(g["QT_CONC"].sum()),
-            "n_ies": int(g["CO_IES"].nunique()),
-            "municipios_oferta": int(g["NO_MUNICIPIO"].map(norm).nunique()),
+            "n_ies": int(ga["CO_IES"].nunique()),
+            "municipios_oferta": int(ga["NO_MUNICIPIO"].map(norm).nunique()),
         }
     return saida, perdidas
 
@@ -193,6 +196,7 @@ def gerar(diretorio, rel=print):
             "Vagas EaD e semipresenciais são atribuídas à UF da mantenedora; matrículas, ingressantes e concluintes de polos EaD contam na UF do polo.",
             "A semipresencial é categoria nova do Censo 2025 (Decreto 12.456/2025): não existe antes (null). A definição de modalidade mudou em 2025, o que limita a comparação da participação da EaD com os anos anteriores.",
             "Em 2015 e 2016 o Censo não registra Farmácia EaD.",
+            "A partir de 2025, municípios com oferta e instituições contam só cursos em atividade (o Censo passou a informar a situação do curso). A queda de 2024 para 2025 reflete o encerramento da EaD; os polos contados são os que têm aluno.",
         ],
         "ufs": resultado,
     }
