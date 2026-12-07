@@ -61,7 +61,14 @@ def processar_uf(df_uf: "pd.DataFrame", sigla: str) -> dict:
     for mun_nome, grp in df_uf.groupby("NO_MUNICIPIO"):
         cod_mun = str(grp["CO_MUNICIPIO"].iloc[0]).zfill(7) if "CO_MUNICIPIO" in grp.columns else None
 
-        vagas_total = int(grp["QT_VG_TOTAL"].sum())
+        # Capacidade (vagas, cursos, IES) so do que esta em atividade; pessoas
+        # (matriculas, ingressos, concluintes) de todos. TP_SITUACAO existe de
+        # 2025 em diante: sem a coluna, tudo esta em atividade.
+        situacao = (grp["TP_SITUACAO"].fillna("1").astype(str).str.strip()
+                    if "TP_SITUACAO" in grp.columns else pd.Series("1", index=grp.index))
+        ativos = grp[situacao == "1"]
+
+        vagas_total = int(ativos["QT_VG_TOTAL"].sum())
         matriculas  = int(grp["QT_MAT"].sum())  if "QT_MAT"  in grp.columns else None
         ingressos   = int(grp["QT_ING"].sum())   if "QT_ING"  in grp.columns else None
         concluintes = int(grp["QT_CONC"].sum())  if "QT_CONC" in grp.columns else None
@@ -70,7 +77,7 @@ def processar_uf(df_uf: "pd.DataFrame", sigla: str) -> dict:
         vagas_presencial = 0
         vagas_ead = 0
         if "TP_MODALIDADE_ENSINO" in grp.columns:
-            for mod, sub in grp.groupby("TP_MODALIDADE_ENSINO"):
+            for mod, sub in ativos.groupby("TP_MODALIDADE_ENSINO"):
                 v = int(sub["QT_VG_TOTAL"].sum())
                 if mod == 1:
                     vagas_presencial = v
@@ -82,7 +89,7 @@ def processar_uf(df_uf: "pd.DataFrame", sigla: str) -> dict:
         col_ies_nome = "_NO_IES" if "_NO_IES" in grp.columns else next(
             (c for c in ["NO_IES", "SG_IES", "NO_ENTIDADE"] if c in grp.columns), None
         )
-        for _, row in grp.iterrows():
+        for indice, row in grp.iterrows():
             nome_ies_val = row.get(col_ies_nome) if col_ies_nome else None
             c = {
                 "cod_ies": str(row.get("CO_IES", "")) if "CO_IES" in grp.columns else None,
@@ -93,6 +100,9 @@ def processar_uf(df_uf: "pd.DataFrame", sigla: str) -> dict:
                 "categoria": CATEGORIA.get(int(row["TP_CATEGORIA_ADMINISTRATIVA"]), "?") if "TP_CATEGORIA_ADMINISTRATIVA" in grp.columns and pd.notna(row.get("TP_CATEGORIA_ADMINISTRATIVA")) else None,
                 "organizacao": ORGANIZACAO.get(int(row["TP_ORGANIZACAO_ACADEMICA"]), "?") if "TP_ORGANIZACAO_ACADEMICA" in grp.columns and pd.notna(row.get("TP_ORGANIZACAO_ACADEMICA")) else None,
             }
+            if indice not in ativos.index:
+                c["em_extincao"] = True
+                c["vagas"] = 0
             cursos.append(c)
 
         # Ordenar cursos por vagas desc
@@ -107,8 +117,9 @@ def processar_uf(df_uf: "pd.DataFrame", sigla: str) -> dict:
             "matriculas": matriculas,
             "ingressos": ingressos,
             "concluintes": concluintes,
-            "n_cursos": len(cursos),
-            "n_ies": grp["CO_IES"].nunique() if "CO_IES" in grp.columns else None,
+            "n_cursos": len(ativos),
+            "n_ies": ativos["CO_IES"].nunique() if "CO_IES" in grp.columns else None,
+            "n_cursos_em_extincao": len(grp) - len(ativos),
             "cursos": cursos,
         }
 

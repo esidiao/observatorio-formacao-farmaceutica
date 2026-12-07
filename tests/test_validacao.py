@@ -76,6 +76,22 @@ def test_go_soma_municipios():
     )
 
 
+def test_municipios_e_ies_so_contam_curso_em_atividade():
+    """Polo de curso em extinção não é oferta: sem isso o site dizia 2.008 municípios, e eram 610."""
+    nacional = json.loads((REPO / "data" / "nacional.json").read_text(encoding="utf-8"))
+    if int(nacional["metadados"]["versao_censo"]) < 2025:
+        return
+    ufs = nacional["ufs"]
+    for uf, d in ufs.items():
+        assert d["municipios_oferta"] == len(d["municipios_com_oferta_lista"]), uf
+        assert d["municipios_oferta"] + d["municipios_deserto"] == d["municipios_total"], uf
+        assert d["n_ies"] == len(d["ies_codigos"]), uf
+    if str(nacional["metadados"]["versao_censo"]) == "2025":
+        assert sum(d["municipios_oferta"] for d in ufs.values()) == 610
+        assert sum(d["municipios_so_extincao"] for d in ufs.values()) == 1398
+        assert len({c for d in ufs.values() for c in d["ies_codigos"]}) == 614
+
+
 def test_soma_total_municipios_brasil():
     """Soma de municipios_total das 27 UFs deve estar entre 5570 e 5572 (IBGE 2023).
     Tolerância de ±2 devido a eventuais diferenças de edição do IBGE (criações/desmembramentos).
@@ -259,6 +275,7 @@ if __name__ == "__main__":
         test_proveniencia_existe,
         test_go_soma_municipios,
         test_soma_total_municipios_brasil,
+        test_municipios_e_ies_so_contam_curso_em_atividade,
         test_modalidades_somam_o_total_real,
         test_metadados_publicados_seguem_a_proveniencia,
         test_historico_termina_no_censo_publicado,
