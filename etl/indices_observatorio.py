@@ -114,7 +114,7 @@ def carregar_dados(path_json):
 
 def carregar_qualidade(path_csv):
     """
-    CSV com colunas: UF, CC, ENADE, IDD, vagas_avaliadas, municipios_fp
+    CSV com colunas: UF, CC, ENADE, IDD, municipios_fp
     Linhas em branco para campos sem dado (respeito ao princípio de dado real).
     """
     qual = {}
@@ -132,7 +132,6 @@ def carregar_qualidade(path_csv):
                 "CC": _float("CC"),
                 "ENADE": _float("ENADE"),
                 "IDD": _float("IDD"),
-                "vagas_avaliadas": _int("vagas_avaliadas"),
                 "municipios_fp": _int("municipios_fp"),
             }
     return qual
@@ -158,7 +157,8 @@ def processar(dados, qualidade):
         cc = q.get("CC")
         enade = q.get("ENADE")
         idd = q.get("IDD")
-        vagas_av = q.get("vagas_avaliadas")
+        # Calculada do Censo na ingestão; digitada à mão, guardava participantes do exame.
+        vagas_av = d.get("vagas_avaliadas")
         mun_fp = q.get("municipios_fp")
 
         ict = _ict(vagas_capital, vagas_total, mun_oferta, mun_total)
@@ -188,7 +188,7 @@ def processar(dados, qualidade):
             if cc is None: nulos.append("CC (microdados ENADE)")
             if enade is None: nulos.append("ENADE (microdados ENADE)")
             if idd is None: nulos.append("IDD (microdados ENADE)")
-            if vagas_av is None: nulos.append("vagas_avaliadas (microdados ENADE)")
+            if vagas_av is None: nulos.append("vagas_avaliadas (Censo + enade_cursos.csv)")
         if icon is None:
             if mun_fp is None: nulos.append("municipios_fp (Farmácia Popular / dados.gov.br)")
         if nulos:

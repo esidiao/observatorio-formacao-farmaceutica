@@ -4,6 +4,8 @@ site/dist/
 # Microdados (muito grandes para o repositório)
 etl/dados/
 etl/*.CSV
+# lista curta de cursos com Conceito Enade: e fonte, nao microdado
+!etl/enade_cursos.csv
 etl/*.csv.bak
 etl/pfpb*.csv
 data/observatorio_nacional_dados.json
