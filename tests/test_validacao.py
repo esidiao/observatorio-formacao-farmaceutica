@@ -92,6 +92,38 @@ def test_municipios_e_ies_so_contam_curso_em_atividade():
         assert len({c for d in ufs.values() for c in d["ies_codigos"]}) == 614
 
 
+def test_vagas_avaliadas_sao_vagas_e_nao_participantes():
+    """
+    Soma as VAGAS dos cursos com Conceito Enade, só presenciais em atividade. O campo era
+    digitado com o número de concluintes que fizeram o exame (831 em GO; as vagas são 6.023).
+    """
+    import tempfile
+    cabecalho = "CO_CURSO;NO_CURSO;SG_UF;NO_MUNICIPIO;CO_IES;QT_VG_TOTAL;IN_CAPITAL;TP_SITUACAO"
+    linhas = ["1;FARMACIA;GO;Goiânia;10;100;1;1",     # avaliado e em atividade: conta
+              "2;FARMACIA;GO;Anápolis;11;60;0;1",     # sem Conceito Enade: não conta
+              "3;FARMACIA;GO;Jataí;12;40;0;3"]        # avaliado, em extinção: não conta
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        (base / "censo.csv").write_text("\n".join([cabecalho, *linhas]), encoding="latin-1")
+        (base / "enade.csv").write_text("CO_CURSO;UF\n1;GO\n3;GO", encoding="utf-8")
+        subprocess.run([sys.executable, str(REPO / "etl" / "ingestao_observatorio_nacional.py"),
+                        "--csv", str(base / "censo.csv"), "--enade-cursos", str(base / "enade.csv"),
+                        "--saida", str(base / "saida.json")], check=True, capture_output=True)
+        go = json.loads((base / "saida.json").read_text(encoding="utf-8"))["GO"]
+    assert (go["vagas_avaliadas"], go["vagas_total"]) == (100, 160), go
+
+    ufs = json.loads(DADOS.read_text(encoding="utf-8"))["ufs"]
+    sys.path.insert(0, str(REPO / "etl"))
+    import indices_observatorio as ix
+    qual = ix.carregar_qualidade(str(REPO / "etl" / "qualidade_uf.csv"))
+    for uf, d in ufs.items():
+        assert d["vagas_avaliadas"] is None or d["vagas_avaliadas"] <= d["vagas_total"], uf
+        ict = ix._ict(d["vagas_capital"], d["vagas_total"], d["municipios_oferta"], d["municipios_total"])
+        q = qual[uf]
+        esperado = ix._iaf(q["CC"], q["ENADE"], q["IDD"], d["vagas_avaliadas"], d["vagas_total"], ict)
+        assert d["IAF"] == esperado, f"{uf}: IAF publicado {d['IAF']}, recalculado {esperado}"
+
+
 def test_soma_total_municipios_brasil():
     """Soma de municipios_total das 27 UFs deve estar entre 5570 e 5572 (IBGE 2023).
     Tolerância de ±2 devido a eventuais diferenças de edição do IBGE (criações/desmembramentos).
@@ -285,6 +317,7 @@ if __name__ == "__main__":
         test_semipresencial_so_existe_a_partir_de_2025,
         test_capacidade_em_extincao_e_medida_e_separada,
         test_ead_publicada_nao_inclui_curso_encerrado,
+        test_vagas_avaliadas_sao_vagas_e_nao_participantes,
     ]
     falhas = 0
     for t in testes:

@@ -3,7 +3,7 @@ ingestao_observatorio_nacional.py
 Lê microdados do Censo da Educação Superior (INEP) — arquivo de CADASTRO DE CURSOS —
 e agrega por UF os indicadores estruturais do observatório:
   vagas_total, vagas_capital, municipios_total, municipios_oferta, municipios_deserto,
-  n_ies, HHI, CR2, CR10.
+  n_ies, HHI, CR2, CR10 e vagas_avaliadas (vagas dos cursos listados em enade_cursos.csv).
 
 Saída: observatorio_nacional_dados.json
 
@@ -24,6 +24,7 @@ Referência de capitais por UF (IBGE):
 import argparse
 import json
 import sys
+from pathlib import Path
 import math
 
 try:
@@ -123,6 +124,8 @@ def main():
     parser.add_argument("--listar-colunas", action="store_true", help="Lista colunas do CSV e sai")
     parser.add_argument("--uf-col", default=None, help="Coluna de UF (auto-detectada se omitida)")
     parser.add_argument("--ies-col", default=None, help="Coluna de código IES (auto-detectada se omitida)")
+    parser.add_argument("--enade-cursos", default=str(Path(__file__).with_name("enade_cursos.csv")),
+                        help="Cursos com Conceito Enade (gerado por etl/enade_cursos.py)")
     args = parser.parse_args()
 
     print(f"[INFO] Lendo {args.csv} ...")
@@ -158,6 +161,10 @@ def main():
     )
 
     print(f"[INFO] Usando: curso={col_curso}, UF={col_uf}, mun={col_mun}, vagas={col_vagas}, IES={col_ies}")
+
+    if "CO_CURSO" not in df.columns:
+        sys.exit("Não encontrei CO_CURSO: sem ele não há como somar as vagas dos cursos avaliados.")
+    avaliados = set(pd.read_csv(args.enade_cursos, sep=";", dtype=str)["CO_CURSO"])
 
     # --- filtrar curso ---
     curso_norm = normalizar_nome(args.curso)
@@ -206,6 +213,12 @@ def main():
         muns = ativos[col_mun].apply(normalizar_nome).unique().tolist()
         so_extincao = set(grp[col_mun].apply(normalizar_nome)) - set(muns)
 
+        # VAGAS dos cursos avaliados, no mesmo recorte de `vagas_total`: o IAF divide
+        # uma pela outra. Nenhum curso avaliado no Censo -> None, nunca zero.
+        vagas_avaliadas = None
+        if grp["CO_CURSO"].isin(avaliados).any():
+            vagas_avaliadas = int(ativos[ativos["CO_CURSO"].isin(avaliados)][col_vagas].sum())
+
         # usa flag IN_CAPITAL se disponível, senão match por nome
         if col_capital:
             vagas_capital = int(ativos[ativos[col_capital] == "1"][col_vagas].sum())
@@ -238,6 +251,7 @@ def main():
             # Fora da capacidade, publicada ao lado dela.
             "vagas_em_extincao": vagas_em_extincao,
             "vagas_capital": vagas_capital,
+            "vagas_avaliadas": vagas_avaliadas,
             "municipios_total": mun_total,
             "municipios_oferta": mun_com_oferta,
             "municipios_deserto": mun_deserto,

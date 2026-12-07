@@ -7,7 +7,7 @@ const GLOSSARIO = [
     oque:'Mede o quanto a oferta de vagas está concentrada em poucos municípios. Quanto mais próximo de 1, mais a formação se concentra (geralmente na capital), deixando o interior descoberto.',
     escala:'0 a 1', dir:'menor', fonte:'Censo INEP', aliases:['ict'] },
   { key:'IAF', sigla:'IAF', nome:'Índice de Adequação Formativa', cat:'Qualidade',
-    oque:'Combina qualidade (ENADE) e distribuição da oferta num único índice de 0 a 100. Mede se a formação disponível é adequada em quantidade e em qualidade.',
+    oque:'Índice de 0 a 100, média de três partes: a nota ENADE, a parcela das vagas que está em cursos com Conceito Enade e o quanto a oferta se espalha pelo território.',
     escala:'0 a 100', dir:'maior', fonte:'ENADE + Censo INEP', aliases:['iaf'] },
   { key:'ICON', sigla:'ICON', nome:'Índice de Cobertura Assistencial', cat:'Território',
     oque:'Razão entre municípios com Farmácia Popular e municípios que já têm curso de Farmácia. Indica a presença da rede assistencial onde há formação.',
@@ -118,8 +118,8 @@ const GLOSSARIO = [
     oque:'Nota média (1 a 6) dada pelos estudantes às oportunidades de ampliar a formação além da sala de aula — pesquisa, extensão, monitoria, estágios e internacionalização.',
     escala:'1 a 6', dir:'maior', fonte:'INEP / CPC 2023', aliases:['oportunidade de ampliacao','ampliacao da formacao','oportun'] },
   { key:'vagas_avaliadas', sigla:'Vagas avaliadas', nome:'Vagas em cursos avaliados', cat:'Qualidade',
-    oque:'Vagas em cursos que participaram do ENADE — base sobre a qual os conceitos de qualidade se aplicam.',
-    escala:'vagas', dir:'contextual', fonte:'ENADE 2023', aliases:['vagas avaliadas'] },
+    oque:'Vagas anuais dos cursos presenciais em atividade que têm Conceito Enade — a parte da oferta alcançada pela avaliação.',
+    escala:'vagas', dir:'contextual', fonte:'Censo INEP + ENADE 2023', aliases:['vagas avaliadas'] },
 ];
 
 const DIR_META = {

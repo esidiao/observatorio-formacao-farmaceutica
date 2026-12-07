@@ -84,6 +84,9 @@ python etl/historico.py --anterior data/nacional_2024.json      # deltas do site
 python etl/serie_historica.py --so-ano 2025 --csv <dir>/MICRODADOS_CADASTRO_CURSOS_2025.CSV
 ```
 
+`vagas_avaliadas` (parte do IAF) é calculada na ingestão a partir de `etl/enade_cursos.csv`. A cada novo
+ciclo do ENADE de Farmácia, regenere a lista com `python etl/enade_cursos.py --cpc CPC_<ano>.xlsx`.
+
 Atualize `data/_proveniencia.json` (`versao_censo`, `fontes.censo`) **antes** do pipeline: o
 `empacotar` copia os metadados de lá. Guarde o `nacional.json` do ciclo anterior como
 `data/nacional_AAAA.json` antes de rodar (é a base dos deltas).
@@ -221,7 +224,7 @@ Nenhum dado é estimado ou inventado. Indicador sem fonte para uma UF → `null`
 | Índice | Fórmula | Direção |
 |--------|---------|---------|
 | ICT | ½·(vagas_capital/vagas_total) + ½·(1 − mun_oferta/mun_total) | ↓ melhor |
-| IAF | 100·média(Q, V, E) — Q=qualidade ENADE, V=vagas avaliadas/total, E=1−ICT | ↑ melhor |
+| IAF | 100·média(Q, V, E) — Q=qualidade ENADE, V=vagas dos cursos com Conceito Enade/vagas totais, E=1−ICT | ↑ melhor |
 | ICON | mun_com_Farmácia_Popular / mun_com_oferta_formativa | ↑ melhor |
 | E | 1 − ICT | ↑ melhor |
 | HHI | Σ(s_i²) para cada IES | ↓ mais disperso |
